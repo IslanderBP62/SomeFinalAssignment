@@ -8,7 +8,8 @@ public class ProjectileController : MonoBehaviour
     //My rigidbody
     public Rigidbody2D RB;
     //How fast I should fly
-    public float Speed = 10;
+    public float Speed = 35;
+    public float Damage;
 
     private void Update()
     {
@@ -29,7 +30,7 @@ public class ProjectileController : MonoBehaviour
         }
         
         //If I bump into something that isn't the player
-        if (!other.gameObject.CompareTag("Player"))
+        if (!other.gameObject.CompareTag("Player") && !other.gameObject.CompareTag("Pathway") && !other.gameObject.CompareTag("Node"))
         {
             //then self destruct
             Destroy(gameObject);

@@ -4,37 +4,58 @@ using UnityEngine;
 
 public class MonsterController : MonoBehaviour
 {
-    //They need to know the player exists to chase them
-    public PlayerMovement Target;
-    //How fast do I move?
-    public float Speed = 4;
-
-    //My rigidbody
+     // Hazard components
     public Rigidbody2D RB;
+    public Transform T;
+    public SpriteRenderer SR;
+    public NodeScript Target;
+
+    // Hazard-specific stats
+    public float Speed = 3;
+    public float NodeWaitCountdown;
+    public float NodeWaitTimer;
     
     void Start()
     {
-        //If I don't have the player assigned, use their static variable to find them
-        if(Target == null) Target = PlayerMovement.Player;
+        NodeWaitCountdown = NodeWaitTimer;
     }
 
     void Update()
     {
-        //If there is no player, don't chase
-        if (Target == null) return;
+        if (Target == null)
+        {
+            return;
+        }
         
-        //Calculate what direction the player is in
-        Vector3 offset = Target.transform.position - transform.position;
-        //Normalize the direction to make it always add up to 1, then multiply it by my speed
+        Vector2 offset = Target.transform.position - transform.position;
         RB.linearVelocity = offset.normalized * Speed;
+    }
+    
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("EnemySpawnpoint"))
+        {
+            NodeScript node = other.gameObject.GetComponent<NodeScript>();
+            
+            Target = node.NextNode;
+            NodeWaitCountdown = NodeWaitTimer;
+        }
         
-        //The code for the player getting caught by me is in the PlayerMovement script
+        if (Target.gameObject == other.gameObject)
+        {
+            NodeWaitCountdown -= Time.deltaTime;
+            
+            if (NodeWaitCountdown <= 0)
+            {
+                Target = Target.NextNode;
+                NodeWaitCountdown = NodeWaitTimer;
+            }
+        }
     }
 
-    //If I get hit by a bullet. . .
+    // If I'm hit by a bullet, die
     public void GetShot()
     {
-        //Be destroyed
         Destroy(gameObject);
     }
 }
