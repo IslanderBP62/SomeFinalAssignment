@@ -121,7 +121,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.3294265, y: 2.2227287, z: -0.08306893}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3531812867629118656}
@@ -143,10 +143,12 @@ MonoBehaviour:
   T: {fileID: 4217138560854723141}
   SR: {fileID: 6609734988468713255}
   Target: {fileID: 0}
-  HitSound: {fileID: 4981539176663910874, guid: 5a6c897dabce64d229a9dab03cd757c1, type: 3}
   Speed: 1
   NodeWaitCountdown: 0.05
   NodeWaitTimer: 0.05
+  Health: 3
+  Player: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+  Base: {fileID: 2818297275058264343, guid: 15614b0f1ebfe0c42b72f3cb367363c5, type: 3}
 --- !u!50 &5157588748699979313
 Rigidbody2D:
   serializedVersion: 5

@@ -62,9 +62,10 @@ MonoBehaviour:
   SpawnTypeRandom: 0
   Countdown: 0
   SpawnTime: 0
-  SpawnRate: 15
+  SpawnRate: 20
   MonsterDefault: {fileID: 7833502547882765040, guid: d10873173bad350449a53f7f78cc26ef, type: 3}
   MonsterFast: {fileID: 7833502547882765040, guid: ef34ee93785f04c109f2ca69e228915e, type: 3}
+  MonsterBrute: {fileID: 7833502547882765040, guid: 0356401ecf1e8449ba5fc0452b55f576, type: 3}
 --- !u!61 &5589587009172856347
 BoxCollider2D:
   m_ObjectHideFlags: 0

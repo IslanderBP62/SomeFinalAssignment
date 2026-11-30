@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
 {
     
     public static PlayerMovement Player;
+    public BaseScript Base;
     
     public Rigidbody2D RB;
     public SpriteRenderer SR;
@@ -22,13 +23,13 @@ public class PlayerMovement : MonoBehaviour
         
     // Text meshes
     public TextMeshPro AmmoCounter;
+    public TextMeshPro BaseHealth;
     public TextMeshPro ReloadIndicator;
     
     // Player-specific stats
     public int PlayerTowerPosition = 1;
     public bool IsGunFullAuto = false;
     public float GunAccuracy;
-    public float GunDamage;
     public float GunCooldownValue;
     public float GunCooldownTimer;
     public int GunAmmoLeft;
@@ -39,6 +40,10 @@ public class PlayerMovement : MonoBehaviour
     public float GunReloadTimer;
     public float GunAccuracyIncreaseValue;
     public float GunAccuracyIncreaseTimer;
+    
+    // Base-specific stats
+    public int BaseHealthValue;
+    public int BaseHealthMax;
     
     // Sound effects
     public AudioSource AS;
@@ -54,9 +59,16 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         //The one thing I do that's a little fancy is
-          //I record the player to a static variable
-          //so they're easy to find
+        // I record the player to a static variable
+        // so they're easy to find
         Player = this;
+    }
+    
+    void Start()
+    {
+        // Set base max health to the health at game start
+        BaseHealthMax = Base.BaseHealth;
+        UpdateBaseHealth();
     }
 
     void Update()
@@ -72,8 +84,8 @@ public class PlayerMovement : MonoBehaviour
             PlayerTowerPosition = PlayerTowerPosition - 1;
         }
         
-        // make the player go to that tower
-        if (PlayerTowerPosition == 4)
+        // Make the player actually go to that tower
+        if (PlayerTowerPosition == 4) // Tower closest to base
         {
             teleportPosition.x = -3;
             teleportPosition.y = 9;
@@ -91,14 +103,14 @@ public class PlayerMovement : MonoBehaviour
             teleportPosition.y = -5;
             PlayerTransform.position = teleportPosition;
         }
-        if (PlayerTowerPosition == 1)
+        if (PlayerTowerPosition == 1) // Tower furthest from base
         {
             teleportPosition.x = 5;
             teleportPosition.y = -11;
             PlayerTransform.position = teleportPosition;
         }
         
-        // check to make sure player is not in an invalid tower position
+        // Check to make sure player is not in an invalid tower position
         if (PlayerTowerPosition < 1)
         {
             PlayerTowerPosition = 1;
@@ -117,7 +129,7 @@ public class PlayerMovement : MonoBehaviour
              GunCooldownTimer -= Time.deltaTime;
         }
         
-        // Shooting
+        // Gun shooting
         if (IsGunFullAuto == false)
         {
             if (Mouse.current.leftButton.wasPressedThisFrame && GunCooldownTimer <= 0 && GunAmmoLeft >= 1 && IsGunReloading == false)
@@ -146,19 +158,20 @@ public class PlayerMovement : MonoBehaviour
             AS.PlayOneShot(GunEmptySFX);
         }
         
+        // Recover gun accuracy
         if (GunAccuracy <= 1.5)
         {
             
             GunAccuracyIncreaseTimer -= Time.deltaTime;
             
-            if (GunAccuracyIncreaseTimer <= 0 && GunCooldownTimer <= 0)
+            if (GunAccuracyIncreaseTimer <= 0 && GunCooldownTimer <= 0) // Don't recover accuracy while shooting
             {
                 GunAccuracy += 0.1f;
                 GunAccuracyIncreaseTimer = GunAccuracyIncreaseValue;
             }
         }
         
-        // Reloading
+        // Gun reloading
         if (IsGunReloading == false && Keyboard.current.rKey.wasPressedThisFrame)
         {
             IsGunReloading = true;
@@ -167,11 +180,11 @@ public class PlayerMovement : MonoBehaviour
             ReloadIndicator.text = "RELOADING...";
             if (IsGunFullAuto == false)
             {
-                AS.PlayOneShot(PistolReloadSFX);
+                AS.PlayOneShot(PistolReloadSFX); // Pistol reload noise
             }
             else
             {
-                AS.PlayOneShot(RifleReloadSFX);
+                AS.PlayOneShot(RifleReloadSFX); // Rifle & Machine reload noise
             }
         }
         if (IsGunReloading == true)
@@ -184,7 +197,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 if (GunReloadTimer <= 0.5 && GunReadySFXPlayed == false)
                 {
-                    AS.PlayOneShot(PistolReadySFX);
+                    AS.PlayOneShot(PistolReadySFX); // Pistol ready noise
                     GunReadySFXPlayed = true;
                 }
             }
@@ -192,11 +205,11 @@ public class PlayerMovement : MonoBehaviour
             {
                 if (GunReloadTimer <= 0.75 && GunReadySFXPlayed == false)
                 {
-                    AS.PlayOneShot(RifleReadySFX);
+                    AS.PlayOneShot(RifleReadySFX); // Rifle & Machine ready noise
                     GunReadySFXPlayed = true;
                 }
             }
-            if (GunReloadTimer <= 0)
+            if (GunReloadTimer <= 0) // Gun ready to shoot again
             {
                 IsGunReloading = false;
                 GunReloadTimer = GunReloadValue;
@@ -206,22 +219,21 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    // Initial win & lose triggers need to be removed!!!
     private void OnTriggerEnter2D(Collider2D other)
     {
-        //If I walk into the exit. . .
+        // If all monsters are dead and no more spawn, win the game
         if (other.gameObject.CompareTag("Exit"))
         {
-            //Win the game!
-            SceneManager.LoadScene("You Win");
+            // SceneManager.LoadScene("You Win");
         }
     }
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        //If I walk into a monster or other hazard. . .
+        // If base health is fully depleted, lose the game
         if (other.gameObject.CompareTag("Hazard"))
         {
-            //Lose the game!
             // SceneManager.LoadScene("You Lose");
         }
     }
@@ -234,18 +246,18 @@ public class PlayerMovement : MonoBehaviour
         float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
         
         // Decrease gun accuracy the longer the player shoots
-        if (IsGunFullAuto == true && GunAmmoMax >= 50)
+        if (IsGunFullAuto == true && GunAmmoMax >= 50) // Tier 3 Machine
         {
             if (GunAccuracy >= 1.0f)
             {
-                GunAccuracy -= 0.125f;
+                GunAccuracy -= 0.025f;
             }
             else if (GunAccuracy >= 0.25f)
             {
-                GunAccuracy *= 0.75f;
+                GunAccuracy *= 0.9f;
             }
         }
-        if (IsGunFullAuto == true && GunAmmoMax <= 50)
+        if (IsGunFullAuto == true && GunAmmoMax <= 50) // Tier 2 Rifle
         {
             if (GunAccuracy >= 1.0f)
             {
@@ -253,10 +265,10 @@ public class PlayerMovement : MonoBehaviour
             }
             else if (GunAccuracy >= 0.25f)
             {
-                GunAccuracy *= 0.9f;
+                GunAccuracy *= 0.75f;
             }
         }
-        if (IsGunFullAuto == false)
+        if (IsGunFullAuto == false) // Tier 1 Pistol
         {
             if (GunAccuracy >= 1.0f)
             {
@@ -268,7 +280,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         
-        // Don't divide by zero!!!
+        // Don't divide accuracy by zero!!!
         if (GunAccuracy == 0)
         {
             GunAccuracy = 0.01f;
@@ -291,17 +303,21 @@ public class PlayerMovement : MonoBehaviour
         GunAmmoLeft = GunAmmoLeft - 1;
     }
     
-    public void LookAround()
+    public void LookAround() // Make player rotation follow mouse cursor
     {
-        // Copied from above
-        
         Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
         BodyTransform.rotation = Quaternion.Euler(0, 0, angle);
     }
     
-    public void UpdateAmmo() // Updates the ammo text
+    public void UpdateAmmo() // Update the ammo text
     {
         AmmoCounter.text = "AMMO " + GunAmmoLeft + "/" + GunAmmoMax;
+    }
+    
+    public void UpdateBaseHealth() // Update the base health text
+    {
+        BaseHealthValue = Base.BaseHealth;
+        BaseHealth.text = "BASE HP " + BaseHealthValue + "/" + BaseHealthMax;
     }
 }

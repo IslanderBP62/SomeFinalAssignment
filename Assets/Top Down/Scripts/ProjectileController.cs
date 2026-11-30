@@ -13,27 +13,27 @@ public class ProjectileController : MonoBehaviour
 
     private void Update()
     {
-        //Just go flying in the direction I'm facing!
-        //It's up to the gun to rotate me so that I'm facing the correct direction
+        // Just go flying in the direction I'm facing!
+        // It's up to the gun to rotate me so that I'm facing the correct direction
         RB.linearVelocity = transform.right * Speed;
     }
 
+    // If I flew into a trigger...
     private void OnTriggerEnter2D(Collider2D other)
     {
-        //Did what I hit have a monster script on it?
-        MonsterController mon = other.gameObject.GetComponent<MonsterController>();
-        //If so. . .
-        if (mon != null)
+        // ...and it has the MonsterScript in it...
+        MonsterController Monster = other.gameObject.GetComponent<MonsterController>();
+        if (Monster != null)
         {
-            //Tell them they got shot!
+            // Damage that monster and play the hit sound
             Instantiate(HitSound, transform.position, Quaternion.identity);
-            mon.GetShot();
+            Monster.Damaged();
         }
         
-        //If I bump into something that isn't the player
+        // ...and it isn't the player, a pathway, or a node...
         if (!other.gameObject.CompareTag("Player") && !other.gameObject.CompareTag("Pathway") && !other.gameObject.CompareTag("Node"))
         {
-            //then self destruct
+            // Delete myself because armor-piercing ammunition doesn't exist in this game
             Destroy(gameObject);
         }
     }
