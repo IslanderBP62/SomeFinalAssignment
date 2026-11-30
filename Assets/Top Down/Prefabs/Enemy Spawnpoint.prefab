@@ -59,10 +59,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4db20a52a419403dbf214742ceb2815, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  SpawnTypeRandom: 0
   Countdown: 0
   SpawnTime: 0
   SpawnRate: 15
-  EntityToSpawn: {fileID: 7833502547882765040, guid: d10873173bad350449a53f7f78cc26ef, type: 3}
+  MonsterDefault: {fileID: 7833502547882765040, guid: d10873173bad350449a53f7f78cc26ef, type: 3}
+  MonsterFast: {fileID: 7833502547882765040, guid: ef34ee93785f04c109f2ca69e228915e, type: 3}
 --- !u!61 &5589587009172856347
 BoxCollider2D:
   m_ObjectHideFlags: 0

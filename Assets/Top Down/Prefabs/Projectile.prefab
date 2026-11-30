@@ -187,6 +187,7 @@ MonoBehaviour:
   RB: {fileID: 6830306966571732234}
   Speed: 40
   Damage: 0
+  HitSound: {fileID: 4981539176663910874, guid: 5a6c897dabce64d229a9dab03cd757c1, type: 3}
 --- !u!50 &6830306966571732234
 Rigidbody2D:
   serializedVersion: 5

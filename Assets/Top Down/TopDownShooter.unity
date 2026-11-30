@@ -3306,11 +3306,27 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8bbe0d27c42a04780ace70dbbc6aaa90, type: 3}
---- !u!1 &1543856445 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6984515251409748747, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+--- !u!4 &1484787264 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1323700629660496927, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
   m_PrefabInstance: {fileID: 5707616927177600165}
   m_PrefabAsset: {fileID: 0}
+--- !u!82 &1484787265 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: -1017104899680896325, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+  m_PrefabInstance: {fileID: 5707616927177600165}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1543856447 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 631024715477361880, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+  m_PrefabInstance: {fileID: 5707616927177600165}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
 --- !u!114 &1567912624 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: -5183824499155454150, guid: 8bbe0d27c42a04780ace70dbbc6aaa90, type: 3}
@@ -4877,13 +4893,21 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 631024715477361880, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: m_text
+      value: AMMO 100/100
+      objectReference: {fileID: 0}
+    - target: {fileID: 631024715477361880, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_fontStyle
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: T
       value: 
-      objectReference: {fileID: 5707616927177600166}
+      objectReference: {fileID: 1484787264}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: AS
+      value: 
+      objectReference: {fileID: 1484787265}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: SR
       value: 
@@ -4897,21 +4921,45 @@ PrefabInstance:
       value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: LMGShotSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 088bea07a278a4fd4abd39f41bc2116c, type: 3}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: AmmoCounter
       value: 
-      objectReference: {fileID: 1543856445}
+      objectReference: {fileID: 1543856447}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: GunAccuracy
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: GunAmmoLeft
       value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: GunEmptySFX
+      value: 
+      objectReference: {fileID: 8300000, guid: fe08b104c3c4348f9be16fe63e913e65, type: 3}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: RifleShotSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 577e7724288464a979a0c066bb92e3ac, type: 3}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: BodyTransform
+      value: 
+      objectReference: {fileID: 5707616927177600166}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: IsGunFullAuto
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: PistolShotSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 61eeac3177bfd41d6b13dafe6aebb2f1, type: 3}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: RifleReadySFX
+      value: 
+      objectReference: {fileID: 8300000, guid: a885149094bf145ae84f602feb2cca23, type: 3}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: GunReloadTimer
       value: 3
@@ -4920,6 +4968,22 @@ PrefabInstance:
       propertyPath: GunReloadValue
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: PistolReadySFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 0ce80eb2ccb7a4e45bdf6f38b7cdb1fe, type: 3}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: RifleReloadSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 4bb7550ac4095466a8c4e323296e1b32, type: 3}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: PistolReloadSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: dad513510fccd4c26a790653ec6d5361, type: 3}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: PlayerTransform
+      value: 
+      objectReference: {fileID: 1484787264}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: GunCooldownValue
       value: 0.1
@@ -4932,13 +4996,21 @@ PrefabInstance:
       propertyPath: GunAutoCooldownValue
       value: 0.1
       objectReference: {fileID: 0}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: GunAccuracyIncreaseTimer
+      value: 0.075
+      objectReference: {fileID: 0}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: GunAccuracyIncreaseValue
+      value: 0.075
+      objectReference: {fileID: 0}
     - target: {fileID: 1323700629660496927, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1323700629660496927, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -11
       objectReference: {fileID: 0}
     - target: {fileID: 1323700629660496927, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4993,6 +5065,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6984515251409748747, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4425202333251263774, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}

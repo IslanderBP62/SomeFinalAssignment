@@ -5,11 +5,11 @@ using UnityEngine;
 
 public class ProjectileController : MonoBehaviour
 {
-    //My rigidbody
     public Rigidbody2D RB;
-    //How fast I should fly
     public float Speed = 35;
     public float Damage;
+    
+    public GameObject HitSound;
 
     private void Update()
     {
@@ -26,6 +26,7 @@ public class ProjectileController : MonoBehaviour
         if (mon != null)
         {
             //Tell them they got shot!
+            Instantiate(HitSound, transform.position, Quaternion.identity);
             mon.GetShot();
         }
         

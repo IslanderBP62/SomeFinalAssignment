@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class MonsterController : MonoBehaviour
 {
-     // Hazard components
+    // Monster components
     public Rigidbody2D RB;
     public Transform T;
     public SpriteRenderer SR;
     public NodeScript Target;
 
-    // Hazard-specific stats
+    // Monster-specific stats
     public float Speed = 3;
     public float NodeWaitCountdown;
     public float NodeWaitTimer;
