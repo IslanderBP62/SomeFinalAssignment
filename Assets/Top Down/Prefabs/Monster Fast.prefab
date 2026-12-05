@@ -143,12 +143,16 @@ MonoBehaviour:
   T: {fileID: 4217138560854723141}
   SR: {fileID: 6609734988468713255}
   Target: {fileID: 0}
-  Speed: 2.25
+  InitialSpeed: 2.25
+  SlowDebuff: 0
+  SlowDebuffDuration: 0
+  SpeedRate: 1
+  Speed: 0
   NodeWaitCountdown: 0.05
   NodeWaitTimer: 0.05
   Health: 1
-  Player: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
-  Base: {fileID: 2818297275058264343, guid: 15614b0f1ebfe0c42b72f3cb367363c5, type: 3}
+  MoneyDrop: 1
+  Player: {fileID: 0}
 --- !u!50 &5157588748699979313
 Rigidbody2D:
   serializedVersion: 5

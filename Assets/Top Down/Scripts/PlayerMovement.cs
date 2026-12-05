@@ -14,20 +14,25 @@ public class PlayerMovement : MonoBehaviour
     
     public static PlayerMovement Player;
     public BaseScript Base;
+    public CursorScript Cursor;
     
     public Rigidbody2D RB;
     public SpriteRenderer SR;
     public Transform BodyTransform;
     public Transform PlayerTransform;
+    public Transform CursorTransform;
     public ProjectileController BulletPrefab;
+    public SlowBombController SlowBombPrefab;
         
     // Text meshes
     public TextMeshPro AmmoCounter;
     public TextMeshPro BaseHealth;
+    public TextMeshPro ElapsedTimeText;
     public TextMeshPro ReloadIndicator;
     
     // Player-specific stats
-    public int PlayerTowerPosition = 1;
+    public int PlayerTowerPosition;
+    public int Money;
     public bool IsGunFullAuto = false;
     public float GunAccuracy;
     public float GunCooldownValue;
@@ -44,6 +49,9 @@ public class PlayerMovement : MonoBehaviour
     // Base-specific stats
     public int BaseHealthValue;
     public int BaseHealthMax;
+    public int ElapsedTimeMinute;
+    public int ElapsedTimeSecond;
+    public int ElapsedTime;
     
     // Sound effects
     public AudioSource AS;
@@ -73,6 +81,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        
         // Moving in-between towers
         Vector3 teleportPosition = new Vector3(0.0f, 0.0f, 0.0f);
         if (Keyboard.current.wKey.wasPressedThisFrame && PlayerTowerPosition < 4)
@@ -217,6 +226,45 @@ public class PlayerMovement : MonoBehaviour
                 ReloadIndicator.text = "";
             }
         }
+        
+        // press E to throw a slowness bomb
+        if (Keyboard.current.eKey.wasPressedThisFrame && Money >= 10)
+        {
+            Money -= 10;
+            
+            Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
+            Instantiate(SlowBombPrefab, transform.position, Quaternion.Euler(0, 0, angle));
+        }
+        
+        // press Q to upgrade gun
+        // Tier 1 Pistol to Tier 2 Rifle
+        if (IsGunFullAuto == false && Keyboard.current.qKey.wasPressedThisFrame && Money >= 100)
+        {
+            Money -= 100;
+            
+            IsGunFullAuto = true;
+            GunAmmoLeft = 0;
+            GunAmmoMax = 30;
+            
+            IsGunReloading = true;
+            GunReadySFXPlayed = false;
+            GunReloadTimer = 0.8f;
+        }
+        // Tier 2 Rifle to Tier 3 Machine
+        if (IsGunFullAuto == true && GunAmmoMax <= 50 && Keyboard.current.qKey.wasPressedThisFrame && Money >= 250)
+        {
+            Money -= 250;
+            
+            IsGunFullAuto = true;
+            GunAmmoLeft = 0;
+            GunAmmoMax = 100;
+            
+            IsGunReloading = true;
+            GunReadySFXPlayed = false;
+            GunReloadTimer = 0.8f;
+        }
+        
     }
 
     // Initial win & lose triggers need to be removed!!!
@@ -319,5 +367,29 @@ public class PlayerMovement : MonoBehaviour
     {
         BaseHealthValue = Base.BaseHealth;
         BaseHealth.text = "BASE HP " + BaseHealthValue + "/" + BaseHealthMax;
+    }
+    
+    public void UpdateElapsedTime() // Elapsed Time
+    {
+        ElapsedTime = Base.ElapsedTime;
+        ElapsedTimeSecond = Base.ElapsedTimeSecond;
+        ElapsedTimeMinute = Base.ElapsedTimeMinute;
+        
+        if (ElapsedTimeMinute < 10 && ElapsedTimeSecond < 10) // 0X:0X
+        {
+            ElapsedTimeText.text = "$" + Money + " — 0" + ElapsedTimeMinute + ":0" + ElapsedTimeSecond;
+        }
+        if (ElapsedTimeMinute >= 10 && ElapsedTimeSecond < 10) // XX:0X
+        {
+            ElapsedTimeText.text = "$" + Money + " — " + ElapsedTimeMinute + ":0" + ElapsedTimeSecond;
+        }
+        if (ElapsedTimeMinute < 10 && ElapsedTimeSecond >= 10) // 0X:XX
+        {
+            ElapsedTimeText.text = "$" + Money + " — 0" + ElapsedTimeMinute + ":" + ElapsedTimeSecond;
+        }
+        if (ElapsedTimeMinute >= 10 && ElapsedTimeSecond >= 10) // XX:XX
+        {
+            ElapsedTimeText.text = "$" + Money + " — " + ElapsedTimeMinute + ":" + ElapsedTimeSecond;
+        }
     }
 }

@@ -6,8 +6,7 @@ using UnityEngine;
 public class ProjectileController : MonoBehaviour
 {
     public Rigidbody2D RB;
-    public float Speed = 35;
-    public float Damage;
+    public float Speed;
     
     public GameObject HitSound;
 
@@ -31,7 +30,7 @@ public class ProjectileController : MonoBehaviour
         }
         
         // ...and it isn't the player, a pathway, or a node...
-        if (!other.gameObject.CompareTag("Player") && !other.gameObject.CompareTag("Pathway") && !other.gameObject.CompareTag("Node"))
+        if (!other.gameObject.CompareTag("Player") && !other.gameObject.CompareTag("Pathway") && !other.gameObject.CompareTag("Node") && !other.gameObject.CompareTag("Cursor") && !other.gameObject.CompareTag("Defense"))
         {
             // Delete myself because armor-piercing ammunition doesn't exist in this game
             Destroy(gameObject);

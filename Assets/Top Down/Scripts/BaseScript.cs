@@ -5,6 +5,10 @@ public class BaseScript : MonoBehaviour
     // Base-specific stats
     public int BaseHealth;
     public bool BaseDestroyed = false;
+    public int ElapsedTimeMinute;
+    public int ElapsedTimeSecond;
+    public int ElapsedTime;
+    public float ElapsedTimeClock;
     
     // Sound effects
     public AudioSource AS;
@@ -23,7 +27,21 @@ public class BaseScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        ElapsedTimeClock -= Time.deltaTime;
         
+        if (ElapsedTimeClock <= 0)
+        {
+            ElapsedTime++;
+            ElapsedTimeSecond++;
+            ElapsedTimeClock = 1.0f;
+            if (ElapsedTimeSecond >= 60)
+            {
+                ElapsedTimeMinute++;
+                ElapsedTimeSecond -= 60;
+            }
+            Player.UpdateElapsedTime();
+            
+        }
     }
     
     // If a monster has reached us

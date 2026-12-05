@@ -11,10 +11,15 @@ public class MonsterController : MonoBehaviour
     public NodeScript Target;
 
     // Monster-specific stats
-    public float Speed = 3;
+    public float InitialSpeed;
+    public bool SlowDebuff = false;
+    public float SlowDebuffDuration = 0;
+    public float SpeedRate = 1;
+    public float Speed = 0;
     public float NodeWaitCountdown;
     public float NodeWaitTimer;
     public int Health;
+    public int MoneyDrop;
     
     // Player
     public PlayerMovement Player;
@@ -22,6 +27,7 @@ public class MonsterController : MonoBehaviour
     void Start()
     {
         NodeWaitCountdown = NodeWaitTimer;
+        Player = FindFirstObjectByType<PlayerMovement>();
     }
 
     void Update()
@@ -32,14 +38,34 @@ public class MonsterController : MonoBehaviour
             return;
         }
         
+        // Slow Debuff
+        if (SlowDebuff == false && SlowDebuffDuration > 0)
+        {
+            SlowDebuff = true;
+            SpeedRate -= 0.5f;
+        }
+        if (SlowDebuffDuration > 0)
+        {
+            SlowDebuffDuration -= Time.deltaTime;
+        }
+        if (SlowDebuff == true && SlowDebuffDuration <= 0)
+        {
+            SlowDebuff = false;
+            SpeedRate += 0.5f;
+            SlowDebuffDuration = 0.0f;
+        }
+        
         // Move towards target node
+        Speed = InitialSpeed * SpeedRate;
         Vector2 offset = Target.transform.position - transform.position;
         RB.linearVelocity = offset.normalized * Speed;
     }
     
-    // If I touching a spawn point hitbox
+    // If I am inside...
     private void OnTriggerStay2D(Collider2D other)
     {
+        
+        // ...a spawn point hitbox
         if (other.gameObject.CompareTag("EnemySpawnpoint"))
         {
             NodeScript node = other.gameObject.GetComponent<NodeScript>();
@@ -49,8 +75,15 @@ public class MonsterController : MonoBehaviour
             NodeWaitCountdown = NodeWaitTimer;
         }
         
-        // If I'm touching my target node's hitbox
-        if (Target.gameObject == other.gameObject)
+        // ...something with the HazardSlowScript
+        HazardSlowScript HazardSlow = other.gameObject.GetComponent<HazardSlowScript>();
+        if (HazardSlow != null)
+        {
+            SlowDebuffDuration = 5;
+        }
+        
+        // ...my target node's hitbox
+        if (Target != null && Target.gameObject == other.gameObject)
         {
             // Wait for a bit because I am not exactly at the target yet
             NodeWaitCountdown -= Time.deltaTime;
@@ -72,6 +105,7 @@ public class MonsterController : MonoBehaviour
         {
             // If my health is depleted I'm dead
             Destroy(gameObject);
+            Player.Money += MoneyDrop;
         }
     }
     

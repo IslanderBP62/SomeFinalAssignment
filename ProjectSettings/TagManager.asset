@@ -12,6 +12,8 @@ TagManager:
   - Node
   - Pathway
   - EnemySpawnpoint
+  - Defense
+  - Cursor
   layers:
   - Default
   - TransparentFX
