@@ -19,6 +19,10 @@ public class SpawnpointScript : MonoBehaviour
     public GameObject MonsterFast;
     public GameObject MonsterBrute;
     public GameObject MonsterGoblin;
+    public GameObject MonsterBaby;
+    public GameObject MonsterSlime;
+    public GameObject MonsterFast2;
+    public GameObject MonsterGhost;
     public GameObject MonsterBoss;
     
     // Player & Base
@@ -56,10 +60,29 @@ public class SpawnpointScript : MonoBehaviour
                     SpawnRate = 20.0f;
                     SpawnerStage3();
                 }
-                else
+                else if (Base.ElapsedTime < 300)
                 {
                     SpawnRate = 15.0f;
                     SpawnerStage4();
+                }
+                else if (Base.ElapsedTime < 390)
+                {
+                    SpawnRate = 12.5f;
+                    SpawnerStage5();
+                }
+                else if (Base.ElapsedTime < 480)
+                {
+                    SpawnRate = 10.0f;
+                    SpawnerStage6();
+                }
+                else if (Base.ElapsedTime < 600)
+                {
+                    SpawnRate = 8.0f;
+                    SpawnerStage7();
+                }
+                else
+                {
+                    SpawnRate = 30.0f;
                 }
                 Countdown = SpawnTime;
             }
@@ -160,12 +183,82 @@ public class SpawnpointScript : MonoBehaviour
         {Instantiate(MonsterFast, transform.position, Quaternion.identity);}
         
         // Spawn a Brute
-        if (SpawnTypeRandom >= 10 && SpawnTypeRandom <= 18)
+        if (SpawnTypeRandom >= 10 && SpawnTypeRandom <= 15)
         {Instantiate(MonsterBrute, transform.position, Quaternion.identity);}
+        
+        // Spawn a Baby
+        if (SpawnTypeRandom >= 16 && SpawnTypeRandom <= 18)
+        {Instantiate(MonsterBaby, transform.position, Quaternion.identity);}
         
         // Spawn a Goblin
         if (SpawnTypeRandom >= 19)
         {Instantiate(MonsterGoblin, transform.position, Quaternion.identity);}
+        
+        // Randomize and reset the timer
+        SpawnTime = Random.Range(0.5f, SpawnRate);
+    }
+    
+    public void SpawnerStage6()
+    {
+        // Roll a random value to determine a monster type to spawn
+        SpawnTypeRandom = Random.Range(1, 21);
+        
+        // Spawn a Skeleton
+        if (SpawnTypeRandom >= 1 && SpawnTypeRandom <= 6)
+        {Instantiate(MonsterFast, transform.position, Quaternion.identity);}
+                        
+        // Spawn a Dark Skeleton
+        if (SpawnTypeRandom >= 7 && SpawnTypeRandom <= 8)
+        {Instantiate(MonsterFast2, transform.position, Quaternion.identity);}
+        
+        // Spawn a Brute
+        if (SpawnTypeRandom >= 9 && SpawnTypeRandom <= 13)
+        {Instantiate(MonsterBrute, transform.position, Quaternion.identity);}
+        
+        // Spawn a Baby
+        if (SpawnTypeRandom >= 14 && SpawnTypeRandom <= 18)
+        {Instantiate(MonsterBaby, transform.position, Quaternion.identity);}
+        
+        // Spawn a Goblin
+        if (SpawnTypeRandom == 19)
+        {Instantiate(MonsterGoblin, transform.position, Quaternion.identity);}
+        
+        // Spawn a Slime
+        if (SpawnTypeRandom == 20)
+        {Instantiate(MonsterSlime, transform.position, Quaternion.identity);}
+        
+        // Randomize and reset the timer
+        SpawnTime = Random.Range(0.5f, SpawnRate);
+    }
+    
+    public void SpawnerStage7()
+    {
+        // Roll a random value to determine a monster type to spawn
+        SpawnTypeRandom = Random.Range(1, 21);
+        
+        // Spawn a Brute
+        if (SpawnTypeRandom >= 1 && SpawnTypeRandom <= 6)
+        {Instantiate(MonsterBrute, transform.position, Quaternion.identity);}
+        
+        // Spawn a Baby
+        if (SpawnTypeRandom >= 7 && SpawnTypeRandom <= 12)
+        {Instantiate(MonsterBaby, transform.position, Quaternion.identity);}
+                
+        // Spawn a Dark Skeleton
+        if (SpawnTypeRandom >= 13 && SpawnTypeRandom <= 16)
+        {Instantiate(MonsterFast2, transform.position, Quaternion.identity);}
+        
+        // Spawn a Goblin
+        if (SpawnTypeRandom == 17)
+        {Instantiate(MonsterGoblin, transform.position, Quaternion.identity);}
+        
+        // Spawn a Slime
+        if (SpawnTypeRandom >= 18 && SpawnTypeRandom <= 19)
+        {Instantiate(MonsterSlime, transform.position, Quaternion.identity);}
+        
+        // Spawn a Ghost
+        if (SpawnTypeRandom == 20)
+        {Instantiate(MonsterGhost, transform.position, Quaternion.identity);}
         
         // Randomize and reset the timer
         SpawnTime = Random.Range(0.5f, SpawnRate);

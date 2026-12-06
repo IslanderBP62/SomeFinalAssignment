@@ -60,12 +60,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   SpawnTypeRandom: 0
+  SpawnerEnabled: 1
   Countdown: 0
   SpawnTime: 0
   SpawnRate: 20
   MonsterDefault: {fileID: 7833502547882765040, guid: d10873173bad350449a53f7f78cc26ef, type: 3}
   MonsterFast: {fileID: 7833502547882765040, guid: ef34ee93785f04c109f2ca69e228915e, type: 3}
   MonsterBrute: {fileID: 7833502547882765040, guid: 0356401ecf1e8449ba5fc0452b55f576, type: 3}
+  MonsterGoblin: {fileID: 7833502547882765040, guid: 27f6ca34a7912472f86cfac8e08d8f3e, type: 3}
+  MonsterBaby: {fileID: 7833502547882765040, guid: 8761dbee14e2a43c0b9773fdead4cbbb, type: 3}
+  MonsterSlime: {fileID: 7833502547882765040, guid: eb1805ace201d425193f97c82b4e9fb7, type: 3}
+  MonsterFast2: {fileID: 7833502547882765040, guid: 35ce3558dffc04dc3902f498a01729dd, type: 3}
+  MonsterGhost: {fileID: 7833502547882765040, guid: 32d70ee1632af419390192f7b5ac486a, type: 3}
+  MonsterBoss: {fileID: 0}
+  Player: {fileID: 0}
+  Base: {fileID: 0}
 --- !u!61 &5589587009172856347
 BoxCollider2D:
   m_ObjectHideFlags: 0

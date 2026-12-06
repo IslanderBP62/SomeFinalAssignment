@@ -59,6 +59,10 @@ public class MonsterController : MonoBehaviour
         Speed = InitialSpeed * SpeedRate;
         Vector2 offset = Target.transform.position - transform.position;
         RB.linearVelocity = offset.normalized * Speed;
+        
+        Vector3 pos = Target.transform.position;
+        float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
+        T.rotation = Quaternion.Euler(0, 0, angle);
     }
     
     // If I am inside...

@@ -96,8 +96,8 @@ public class PlayerMovement : MonoBehaviour
         // Make the player actually go to that tower
         if (PlayerTowerPosition == 4) // Tower closest to base
         {
-            teleportPosition.x = -3;
-            teleportPosition.y = 9;
+            teleportPosition.x = 3;
+            teleportPosition.y = 11;
             PlayerTransform.position = teleportPosition;
         }
         if (PlayerTowerPosition == 3)
