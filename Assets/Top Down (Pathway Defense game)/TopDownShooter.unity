@@ -6979,6 +6979,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2399854165498752313}
     - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: BossHealth
+      value: 
+      objectReference: {fileID: 1632527458}
+    - target: {fileID: 775650846862172431, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: GameActive
       value: 1
       objectReference: {fileID: 0}
@@ -7268,11 +7272,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6362020522616933057, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_fontColor.g
-      value: 1
+      value: 0.672674
       objectReference: {fileID: 0}
     - target: {fileID: 6362020522616933057, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_fontColor.r
-      value: 1
+      value: 0.4575472
       objectReference: {fileID: 0}
     - target: {fileID: 6362020522616933057, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_sharedMaterial
@@ -7280,7 +7284,7 @@ PrefabInstance:
       objectReference: {fileID: 7189130710537353889, guid: f5a6a42fa17834ecdb05b9af0e0b5c1c, type: 2}
     - target: {fileID: 6362020522616933057, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4294967295
+      value: 4294945909
       objectReference: {fileID: 0}
     - target: {fileID: 6362020522616933057, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_hasFontAssetChanged
@@ -7293,6 +7297,26 @@ PrefabInstance:
     - target: {fileID: 6484851521165052648, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 7.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910047973786650044, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910047973786650044, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.4198113
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910047973786650044, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.4198113
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910047973786650044, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910047973786650044, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4285230079
       objectReference: {fileID: 0}
     - target: {fileID: 7444107625801907342, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_Name
@@ -7375,6 +7399,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7380808599295098695, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2314555002374081699, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 233503751981358044, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
@@ -8466,6 +8493,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 34bb8bab263c14fc891271474b03911a, type: 3}
+--- !u!114 &1632527458 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6910047973786650044, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+  m_PrefabInstance: {fileID: 1370910532}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
 --- !u!1001 &1638563217
 PrefabInstance:
   m_ObjectHideFlags: 0

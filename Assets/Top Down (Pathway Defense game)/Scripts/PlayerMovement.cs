@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     public static PlayerMovement Player;
     public BaseScript Base;
     public CursorScript Cursor;
+    public BossScript Boss;
     
     public Rigidbody2D RB;
     public SpriteRenderer SR;
@@ -29,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     public TextMeshPro BaseHealth;
     public TextMeshPro ElapsedTimeText;
     public TextMeshPro ReloadIndicator;
+    public TextMeshPro BossHealth;
     
     public TextMeshPro KeyWarnText;
     public TextMeshPro KeyShootText;
@@ -128,6 +130,20 @@ public class PlayerMovement : MonoBehaviour
         
         // Update monster counter
         MonsterCounter = ListOfMonsters.Count;
+        
+        // If boss is alive show health
+        Boss = FindFirstObjectByType<BossScript>();
+        
+        if (Boss != null)
+        {
+            int BossHealthValue = Boss.MovementScript.Health;
+            
+            BossHealth.text = "BOSS HP " + BossHealthValue + "/200";
+        }
+        else
+        {
+            BossHealth.text = "";
+        }
         
         // Moving in-between towers
         Vector3 teleportPosition = new Vector3(0.0f, 0.0f, 0.0f);
