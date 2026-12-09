@@ -820,8 +820,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4294936881
+  m_fontColor: {r: 0.19339621, g: 0.5379899, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3388,6 +3388,8 @@ MonoBehaviour:
   BaseHealth: {fileID: 2613065988309792047}
   ElapsedTimeText: {fileID: 8478877982375609212}
   ReloadIndicator: {fileID: 8165921480299678141}
+  SlowBombText: {fileID: 0}
+  UpgradeGunText: {fileID: 0}
   FinalElapsedTimeText: {fileID: 192759518}
   FinalMoneyText: {fileID: 225471829}
   FinalBaseHealthText: {fileID: 1469359227}

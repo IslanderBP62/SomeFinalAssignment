@@ -14,6 +14,11 @@ public class SpawnpointScript : MonoBehaviour
     public float SpawnTime;
     public float SpawnRate;
     
+    public int MonsterWave = 0;
+    public float WaveCountdown;
+    public float WaveRate;
+    public int WaveCount;
+    
     // Monster types
     public GameObject MonsterDefault;
     public GameObject MonsterFast;
@@ -75,16 +80,41 @@ public class SpawnpointScript : MonoBehaviour
                     SpawnRate = 10.0f;
                     SpawnerStage6();
                 }
-                else if (Base.ElapsedTime < 580)
+                else if (Base.ElapsedTime < 530)
                 {
                     SpawnRate = 8.0f;
                     SpawnerStage7();
+                }
+                else if (Base.ElapsedTime < 580)
+                {
+                    SpawnRate = 8.0f;
+                    SpawnerStage8();
                 }
                 else
                 {
                     SpawnRate = 30.0f;
                 }
                 Countdown = SpawnTime;
+            }
+            
+            if (MonsterWave != 0 && WaveCount > 0)
+            {
+                WaveCountdown -= Time.deltaTime;
+                if (WaveCountdown <= 0)
+                {
+                    if (MonsterWave == 1)
+                    {Instantiate(MonsterDefault, transform.position, Quaternion.identity);}
+                    if (MonsterWave == 2)
+                    {Instantiate(MonsterBaby, transform.position, Quaternion.identity);}
+                    if (MonsterWave == 3)
+                    {Instantiate(MonsterFast2, transform.position, Quaternion.identity);}
+                    WaveCountdown = WaveRate;
+                    WaveCount -= 1;
+                }
+                if (WaveCount <= 0)
+                {
+                    MonsterWave = 0;
+                }
             }
         }
     }
@@ -264,6 +294,63 @@ public class SpawnpointScript : MonoBehaviour
         
         // Randomize and reset the timer
         SpawnTime = Random.Range(0.5f, SpawnRate);
+    }
+    
+    public void SpawnerStage8()
+    {
+        // Roll a random value to determine a monster type to spawn
+        SpawnTypeRandom = Random.Range(1, 21);
+        
+        // Spawn a Brute
+        if (SpawnTypeRandom >= 1 && SpawnTypeRandom <= 4)
+        {Instantiate(MonsterBrute, transform.position, Quaternion.identity);}
+        
+        // Spawn a Baby
+        if (SpawnTypeRandom >= 5 && SpawnTypeRandom <= 9)
+        {Instantiate(MonsterBaby, transform.position, Quaternion.identity);}
+                
+        // Spawn a Dark Skeleton
+        if (SpawnTypeRandom >= 10 && SpawnTypeRandom <= 17)
+        {Instantiate(MonsterFast2, transform.position, Quaternion.identity);}
+        
+        // Spawn a Goblin
+        if (SpawnTypeRandom == 18)
+        {Instantiate(MonsterGoblin, transform.position, Quaternion.identity);}
+        
+        // Spawn a Slime
+        if (SpawnTypeRandom == 19)
+        {Instantiate(MonsterSlime, transform.position, Quaternion.identity);}
+        
+        // Spawn a Ghost
+        if (SpawnTypeRandom == 20)
+        {Instantiate(MonsterGhost, transform.position, Quaternion.identity);}
+        
+        // Randomize and reset the timer
+        SpawnTime = Random.Range(0.5f, SpawnRate);
+    }
+    
+    public void MonsterWave1()
+    {
+        WaveCountdown = 0.0f;
+        WaveRate = 0.75f;
+        WaveCount += 5;
+        MonsterWave = 1;
+    }
+    
+    public void MonsterWave2()
+    {
+        WaveCountdown = 0.0f;
+        WaveRate = 0.35f;
+        WaveCount += 3;
+        MonsterWave = 2;
+    }
+    
+    public void MonsterWave3()
+    {
+        WaveCountdown = 0.0f;
+        WaveRate = 0.35f;
+        WaveCount += 3;
+        MonsterWave = 3;
     }
     
     

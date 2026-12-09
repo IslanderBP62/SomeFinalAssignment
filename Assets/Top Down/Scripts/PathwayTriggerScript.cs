@@ -11,14 +11,15 @@ public class PathwayTriggerScript : MonoBehaviour
 {
     public Rigidbody2D RB;
     public Transform T;
-    public SpriteRenderer SR;
+    
+    public BaseScript Base;
     
     public bool MonsterRanPastMe = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        Base = FindFirstObjectByType<BaseScript>();
     }
 
     // Update is called once per frame
@@ -35,7 +36,6 @@ public class PathwayTriggerScript : MonoBehaviour
         if (monster != null && MonsterRanPastMe == false)
         {
             MonsterRanPastMe = true;
-            Debug.Log("yoooooooo");
         }
     }
 }

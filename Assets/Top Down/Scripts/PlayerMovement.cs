@@ -29,6 +29,13 @@ public class PlayerMovement : MonoBehaviour
     public TextMeshPro BaseHealth;
     public TextMeshPro ElapsedTimeText;
     public TextMeshPro ReloadIndicator;
+    
+    public TextMeshPro KeyWarnText;
+    public TextMeshPro KeyShootText;
+    public TextMeshPro KeyMoveText;
+    public TextMeshPro SlowBombText;
+    public TextMeshPro UpgradeGunText;
+    
     public TextMeshPro FinalElapsedTimeText;
     public TextMeshPro FinalMoneyText;
     public TextMeshPro FinalBaseHealthText;
@@ -37,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
     public int PlayerTowerPosition;
     public int Money;
     public bool GameActive;
+    public bool TutorialTextVisible = true;
     public bool IsGunFullAuto = false;
     public float GunAccuracy;
     public float GunCooldownValue;
@@ -49,6 +57,8 @@ public class PlayerMovement : MonoBehaviour
     public float GunReloadTimer;
     public float GunAccuracyIncreaseValue;
     public float GunAccuracyIncreaseTimer;
+    public bool SlowBombCooldown = false;
+    public float SlowBombCooldownTimer;
     
     // Monster counter
     public List<MonsterController> ListOfMonsters;
@@ -106,10 +116,14 @@ public class PlayerMovement : MonoBehaviour
     {
         if (GameActive == true)
         {
+            // Update static variables
             StaticElapsedTimeMinute = ElapsedTimeMinute;
             StaticElapsedTimeSecond = ElapsedTimeSecond;
             StaticMoney = Money;
             StaticBaseHealth = BaseHealthValue;
+            
+            // Update keybind text
+            UpdateKeybindText();
         }
         
         // Update monster counter
@@ -199,7 +213,7 @@ public class PlayerMovement : MonoBehaviour
         // Out of ammo
         if (GunAmmoLeft <= 0 && IsGunReloading == false && GameActive == true)
         {
-            ReloadIndicator.text = "PRESS 'R' TO RELOAD";
+            ReloadIndicator.text = "[R] RELOAD GUN";
         }
         if (Mouse.current.leftButton.wasPressedThisFrame && GunCooldownTimer <= 0 && GunAmmoLeft < 1 && IsGunReloading == false)
         {
@@ -269,13 +283,23 @@ public class PlayerMovement : MonoBehaviour
         }
         
         // press C to throw a slowness bomb
-        if (Keyboard.current.cKey.wasPressedThisFrame && Money >= 10 && GameActive == true)
+        if (Keyboard.current.cKey.wasPressedThisFrame && Money >= 10 && SlowBombCooldown == false && GameActive == true)
         {
             Money -= 10;
+            SlowBombCooldownTimer = 10.0f;
             
             Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
             Instantiate(SlowBombPrefab, transform.position, Quaternion.Euler(0, 0, angle));
+        }
+        if (SlowBombCooldownTimer > 0)
+        {
+            SlowBombCooldown = true;
+            SlowBombCooldownTimer -= Time.deltaTime;
+        }
+        if (SlowBombCooldownTimer <= 0 && SlowBombCooldown == true)
+        {
+            SlowBombCooldown = false;
         }
         
         // press Q to upgrade gun
@@ -426,6 +450,74 @@ public class PlayerMovement : MonoBehaviour
         if (ElapsedTimeMinute >= 10 && ElapsedTimeSecond >= 10) // XX:XX
         {
             ElapsedTimeText.text = "$" + Money + " — " + ElapsedTimeMinute + ":" + ElapsedTimeSecond;
+        }
+        
+        if (ElapsedTime >= 20 && TutorialTextVisible == true)
+        {
+            if (ElapsedTime < 28)
+            {
+                KeyWarnText.text = "You good with move & shoot controls? This text will vanish shortly... :)";
+            }
+            else
+            {
+                KeyWarnText.text = "Well then, good luck!!! :)";
+            }
+        }
+        if (ElapsedTime >= 30 && TutorialTextVisible == true)
+        {
+            TutorialTextVisible = false;
+            KeyWarnText.text = "";
+            KeyShootText.text = "";
+            KeyMoveText.text = "";
+        }
+    }
+    
+    public void UpdateKeybindText()
+    {
+        Color GrayText = new Color(0.5f, 0.5f, 0.55f, 1.0f);
+        Color RedText = new Color(0.8f, 0.35f, 0.35f, 1.0f);
+        Color GreenText = new Color(0.5f, 1.0f, 0.6f, 1.0f);
+        Color BlueText = new Color(0.6f, 0.8f, 1.0f, 1.0f);
+        
+        if (Money < 10)
+        {
+            SlowBombText.color = GrayText;
+        }
+        if (Money >= 10 && SlowBombCooldown == true)
+        {
+            SlowBombText.color = RedText;
+        }
+        if (Money >= 10 && SlowBombCooldown == false)
+        {
+            SlowBombText.color = GreenText;
+        }
+        
+        if (IsGunFullAuto == false && Money < 100)
+        {
+            UpgradeGunText.color = GrayText;
+            UpgradeGunText.text = "[Q] Upgrade Gun (COST $100)";
+        }
+        if (IsGunFullAuto == false && Money >= 100)
+        {
+            UpgradeGunText.color = GreenText;
+            UpgradeGunText.text = "[Q] Upgrade Gun (COST $100)";
+        }
+
+        if (IsGunFullAuto == true && GunAmmoMax <= 50 && Money < 250)
+        {
+            UpgradeGunText.color = GrayText;
+            UpgradeGunText.text = "[Q] Upgrade Gun (COSt $250)";
+        }
+        if (IsGunFullAuto == true && GunAmmoMax <= 50 && Money >= 250)
+        {
+            UpgradeGunText.color = GreenText;
+            UpgradeGunText.text = "[Q] Upgrade Gun (COSt $250)";
+        }
+        
+        if (IsGunFullAuto == true && GunAmmoMax > 50)
+        {
+            UpgradeGunText.color = BlueText;
+            UpgradeGunText.text = "Gun Fully Upgraded";
         }
     }
     
