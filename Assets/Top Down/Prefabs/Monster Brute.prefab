@@ -151,7 +151,8 @@ MonoBehaviour:
   NodeWaitCountdown: 0.05
   NodeWaitTimer: 0.05
   Health: 6
-  MoneyDrop: 2
+  MoneyDrop: 1
+  DeathSound: {fileID: 4981539176663910874, guid: 433a91864c7aa44e8af7312bc7f80915, type: 3}
   Player: {fileID: 0}
 --- !u!50 &5157588748699979313
 Rigidbody2D:

@@ -121,7 +121,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.3294265, y: 2.2227287, z: -0.08306893}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3531812867629118656}
@@ -152,6 +152,7 @@ MonoBehaviour:
   NodeWaitTimer: 0.05
   Health: 15
   MoneyDrop: 2
+  DeathSound: {fileID: 4981539176663910874, guid: 433a91864c7aa44e8af7312bc7f80915, type: 3}
   Player: {fileID: 0}
 --- !u!50 &5157588748699979313
 Rigidbody2D:

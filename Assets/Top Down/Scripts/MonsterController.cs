@@ -21,13 +21,20 @@ public class MonsterController : MonoBehaviour
     public int Health;
     public int MoneyDrop;
     
+    public GameObject DeathSound;
+    
     // Player
     public PlayerMovement Player;
     
     void Start()
     {
         NodeWaitCountdown = NodeWaitTimer;
+        
+        // Find the player and reference them here
         Player = FindFirstObjectByType<PlayerMovement>();
+        
+        // Add me the the enemy counter list
+        Player.ListOfMonsters.Add(this);
     }
 
     void Update()
@@ -42,6 +49,7 @@ public class MonsterController : MonoBehaviour
         if (SlowDebuff == false && SlowDebuffDuration > 0)
         {
             SlowDebuff = true;
+            SR.color = Color.cyan;
             SpeedRate -= 0.5f;
         }
         if (SlowDebuffDuration > 0)
@@ -51,6 +59,7 @@ public class MonsterController : MonoBehaviour
         if (SlowDebuff == true && SlowDebuffDuration <= 0)
         {
             SlowDebuff = false;
+            SR.color = Color.white;
             SpeedRate += 0.5f;
             SlowDebuffDuration = 0.0f;
         }
@@ -105,12 +114,26 @@ public class MonsterController : MonoBehaviour
     {
         // Take damage
         Health -= 1;
-        if (Health <= 0)
+        if (Health <= 0) // If my health is depleted I'm dead
         {
-            // If my health is depleted I'm dead
+            // If I am a boss do the thing bosses do when bosses die
+            if (gameObject.GetComponent<BossScript>())
+            {
+                BossScript Boss = gameObject.GetComponent<BossScript>();
+                Boss.Died();
+            }
+            
             Destroy(gameObject);
+            Instantiate(DeathSound, transform.position, Quaternion.identity);
             Player.Money += MoneyDrop;
         }
+    }
+    
+    // When I am destroyed...
+    private void OnDestroy()
+    {
+        // ...remove me from the enemy counter list
+        Player.ListOfMonsters.Remove(this);
     }
     
     // If I walk into a trigger...
@@ -122,6 +145,13 @@ public class MonsterController : MonoBehaviour
         {
             // Attack da base!!!
             Base.Attacked();
+            
+            // If I am a boss DEMOLISH DA BASE!!!!! >:)
+            if (gameObject.GetComponent<BossScript>())
+            {
+                Base.AttackedByBoss();
+            }
+            
             // Delete myself so that I don't do endless damage
             Destroy(gameObject);
         }

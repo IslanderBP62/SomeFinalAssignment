@@ -29,10 +29,14 @@ public class PlayerMovement : MonoBehaviour
     public TextMeshPro BaseHealth;
     public TextMeshPro ElapsedTimeText;
     public TextMeshPro ReloadIndicator;
+    public TextMeshPro FinalElapsedTimeText;
+    public TextMeshPro FinalMoneyText;
+    public TextMeshPro FinalBaseHealthText;
     
     // Player-specific stats
     public int PlayerTowerPosition;
     public int Money;
+    public bool GameActive;
     public bool IsGunFullAuto = false;
     public float GunAccuracy;
     public float GunCooldownValue;
@@ -46,6 +50,10 @@ public class PlayerMovement : MonoBehaviour
     public float GunAccuracyIncreaseValue;
     public float GunAccuracyIncreaseTimer;
     
+    // Monster counter
+    public List<MonsterController> ListOfMonsters;
+    public int MonsterCounter;
+    
     // Base-specific stats
     public int BaseHealthValue;
     public int BaseHealthMax;
@@ -55,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
     
     // Sound effects
     public AudioSource AS;
+    public AudioClip SceneLoadSFX;
     public AudioClip PistolShotSFX;
     public AudioClip RifleShotSFX;
     public AudioClip LMGShotSFX;
@@ -63,6 +72,17 @@ public class PlayerMovement : MonoBehaviour
     public AudioClip PistolReadySFX;
     public AudioClip RifleReloadSFX;
     public AudioClip RifleReadySFX;
+    
+    // Player sprites
+    public Sprite PlayerPistol;
+    public Sprite PlayerRifle;
+    public Sprite PlayerMachine;
+    
+    // Static variables for the game over/win screens
+    public static int StaticElapsedTimeMinute;
+    public static int StaticElapsedTimeSecond;
+    public static int StaticMoney;
+    public static int StaticBaseHealth;
 
     private void Awake()
     {
@@ -74,6 +94,9 @@ public class PlayerMovement : MonoBehaviour
     
     void Start()
     {
+        // Scene load sound
+        AS.PlayOneShot(SceneLoadSFX);
+        
         // Set base max health to the health at game start
         BaseHealthMax = Base.BaseHealth;
         UpdateBaseHealth();
@@ -81,6 +104,16 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (GameActive == true)
+        {
+            StaticElapsedTimeMinute = ElapsedTimeMinute;
+            StaticElapsedTimeSecond = ElapsedTimeSecond;
+            StaticMoney = Money;
+            StaticBaseHealth = BaseHealthValue;
+        }
+        
+        // Update monster counter
+        MonsterCounter = ListOfMonsters.Count;
         
         // Moving in-between towers
         Vector3 teleportPosition = new Vector3(0.0f, 0.0f, 0.0f);
@@ -139,7 +172,7 @@ public class PlayerMovement : MonoBehaviour
         }
         
         // Gun shooting
-        if (IsGunFullAuto == false)
+        if (IsGunFullAuto == false && GameActive == true)
         {
             if (Mouse.current.leftButton.wasPressedThisFrame && GunCooldownTimer <= 0 && GunAmmoLeft >= 1 && IsGunReloading == false)
             {
@@ -147,7 +180,7 @@ public class PlayerMovement : MonoBehaviour
                 AS.PlayOneShot(PistolShotSFX);
             }
         }
-        if (IsGunFullAuto == true)
+        if (IsGunFullAuto == true && GameActive == true)
         {
             if (Mouse.current.leftButton.isPressed && GunCooldownTimer <= 0 && GunAmmoLeft >= 1 && IsGunReloading == false)
             {
@@ -162,8 +195,14 @@ public class PlayerMovement : MonoBehaviour
                 }
             }
         }
+        
+        // Out of ammo
+        if (GunAmmoLeft <= 0 && IsGunReloading == false && GameActive == true)
+        {
+            ReloadIndicator.text = "PRESS 'R' TO RELOAD";
+        }
         if (Mouse.current.leftButton.wasPressedThisFrame && GunCooldownTimer <= 0 && GunAmmoLeft < 1 && IsGunReloading == false)
-        { // Out of ammo
+        {
             AS.PlayOneShot(GunEmptySFX);
         }
         
@@ -180,8 +219,10 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         
+        
+        
         // Gun reloading
-        if (IsGunReloading == false && Keyboard.current.rKey.wasPressedThisFrame)
+        if (IsGunReloading == false && Keyboard.current.rKey.wasPressedThisFrame && GameActive == true)
         {
             IsGunReloading = true;
             GunReadySFXPlayed = false;
@@ -227,8 +268,8 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         
-        // press E to throw a slowness bomb
-        if (Keyboard.current.eKey.wasPressedThisFrame && Money >= 10)
+        // press C to throw a slowness bomb
+        if (Keyboard.current.cKey.wasPressedThisFrame && Money >= 10 && GameActive == true)
         {
             Money -= 10;
             
@@ -239,9 +280,10 @@ public class PlayerMovement : MonoBehaviour
         
         // press Q to upgrade gun
         // Tier 1 Pistol to Tier 2 Rifle
-        if (IsGunFullAuto == false && Keyboard.current.qKey.wasPressedThisFrame && Money >= 100)
+        if (IsGunFullAuto == false && Keyboard.current.qKey.wasPressedThisFrame && Money >= 100 && GameActive == true)
         {
             Money -= 100;
+            SR.sprite = PlayerRifle;
             
             IsGunFullAuto = true;
             GunAmmoLeft = 0;
@@ -252,9 +294,10 @@ public class PlayerMovement : MonoBehaviour
             GunReloadTimer = 0.8f;
         }
         // Tier 2 Rifle to Tier 3 Machine
-        if (IsGunFullAuto == true && GunAmmoMax <= 50 && Keyboard.current.qKey.wasPressedThisFrame && Money >= 250)
+        if (IsGunFullAuto == true && GunAmmoMax <= 50 && Keyboard.current.qKey.wasPressedThisFrame && Money >= 250 && GameActive == true)
         {
             Money -= 250;
+            SR.sprite = PlayerMachine;
             
             IsGunFullAuto = true;
             GunAmmoLeft = 0;
@@ -265,25 +308,18 @@ public class PlayerMovement : MonoBehaviour
             GunReloadTimer = 0.8f;
         }
         
-    }
-
-    // Initial win & lose triggers need to be removed!!!
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        // If all monsters are dead and no more spawn, win the game
-        if (other.gameObject.CompareTag("Exit"))
-        {
-            // SceneManager.LoadScene("You Win");
-        }
-    }
-
-    private void OnCollisionEnter2D(Collision2D other)
-    {
         // If base health is fully depleted, lose the game
-        if (other.gameObject.CompareTag("Hazard"))
+        if (BaseHealthValue <= 0)
         {
-            // SceneManager.LoadScene("You Lose");
+            SceneManager.LoadScene("TopDownGameOver");
         }
+        
+        // If 10 minutes have elapsed and all monsters are dead, win the game
+        if (ElapsedTime >= 610 && MonsterCounter <= 0 && BaseHealthValue > 0)
+        {
+            SceneManager.LoadScene("TopDownGameWin");
+        }
+        
     }
     
     public void ShootBullet()
@@ -390,6 +426,34 @@ public class PlayerMovement : MonoBehaviour
         if (ElapsedTimeMinute >= 10 && ElapsedTimeSecond >= 10) // XX:XX
         {
             ElapsedTimeText.text = "$" + Money + " — " + ElapsedTimeMinute + ":" + ElapsedTimeSecond;
+        }
+    }
+    
+    public void BeginGame()
+    {
+        SceneManager.LoadScene("TopDownShooter");
+    }
+    
+    public void FinalStats()
+    {
+        FinalMoneyText.text = "Money Leftover: $" + StaticMoney;
+        FinalBaseHealthText.text = "Final Base HP: " + StaticBaseHealth + "/10";
+        
+        if (StaticElapsedTimeMinute < 10 && StaticElapsedTimeSecond < 10) // 0X:0X
+        {
+            FinalElapsedTimeText.text = "Elapsed Time: 0" + ElapsedTimeMinute + ":0" + StaticElapsedTimeSecond;
+        }
+        if (StaticElapsedTimeMinute >= 10 && StaticElapsedTimeSecond < 10) // XX:0X
+        {
+            FinalElapsedTimeText.text = "Elapsed Time: " + StaticElapsedTimeMinute + ":0" + StaticElapsedTimeSecond;
+        }
+        if (StaticElapsedTimeMinute < 10 && StaticElapsedTimeSecond >= 10) // 0X:XX
+        {
+            FinalElapsedTimeText.text = "Elapsed Time: 0" + StaticElapsedTimeMinute + ":" + StaticElapsedTimeSecond;
+        }
+        if (StaticElapsedTimeMinute >= 10 && StaticElapsedTimeSecond >= 10) // XX:XX
+        {
+            FinalElapsedTimeText.text = "Elapsed Time: " + StaticElapsedTimeMinute + ":" + StaticElapsedTimeSecond;
         }
     }
 }

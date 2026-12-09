@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class HazardSlowScript : MonoBehaviour
 {
-    // public AudioSource AS;
-    // public AudioClip HitSFX;
+    public AudioSource AS;
+    public AudioClip SpawnedSFX;
     public float Countdown;
     
     void Start()
     {
-        // AS.PlayOneShot(HitSFX);
+        AS.PlayOneShot(SpawnedSFX);
     }
     
     void Update()

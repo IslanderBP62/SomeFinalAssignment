@@ -72,7 +72,7 @@ MonoBehaviour:
   MonsterSlime: {fileID: 7833502547882765040, guid: eb1805ace201d425193f97c82b4e9fb7, type: 3}
   MonsterFast2: {fileID: 7833502547882765040, guid: 35ce3558dffc04dc3902f498a01729dd, type: 3}
   MonsterGhost: {fileID: 7833502547882765040, guid: 32d70ee1632af419390192f7b5ac486a, type: 3}
-  MonsterBoss: {fileID: 0}
+  MonsterBoss: {fileID: 7833502547882765040, guid: 4828cb573e3a943c39e7ffa165262a6f, type: 3}
   Player: {fileID: 0}
   Base: {fileID: 0}
 --- !u!61 &5589587009172856347

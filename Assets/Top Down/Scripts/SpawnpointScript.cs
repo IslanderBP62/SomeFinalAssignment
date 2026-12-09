@@ -75,7 +75,7 @@ public class SpawnpointScript : MonoBehaviour
                     SpawnRate = 10.0f;
                     SpawnerStage6();
                 }
-                else if (Base.ElapsedTime < 600)
+                else if (Base.ElapsedTime < 580)
                 {
                     SpawnRate = 8.0f;
                     SpawnerStage7();
@@ -88,6 +88,8 @@ public class SpawnpointScript : MonoBehaviour
             }
         }
     }
+    
+    
     
     public void SpawnerStage1()
     {
@@ -262,5 +264,12 @@ public class SpawnpointScript : MonoBehaviour
         
         // Randomize and reset the timer
         SpawnTime = Random.Range(0.5f, SpawnRate);
+    }
+    
+    
+    
+    public void SpawnBoss()
+    {
+        Instantiate(MonsterBoss, transform.position, Quaternion.identity);
     }
 }
