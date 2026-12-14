@@ -333,7 +333,7 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current.cKey.wasPressedThisFrame && Money >= 10 && SlowBombCooldown == false && GameActive == true && GunEnabled == true)
         {
             Money -= 10;
-            SlowBombCooldownTimer = 10.0f;
+            SlowBombCooldownTimer = 5.0f;
             
             Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
@@ -488,7 +488,7 @@ public class PlayerMovement : MonoBehaviour
     
     public void ShootShotgun()
     {   
-        for (int n = 0; n < 10; n++)
+        for (int n = 0; n < 15; n++)
         {
             // Where the mouse cursor?
             Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());

@@ -2777,13 +2777,21 @@ PrefabInstance:
       propertyPath: MonsterGoblin
       value: 
       objectReference: {fileID: 7833502547882765040, guid: 27f6ca34a7912472f86cfac8e08d8f3e, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterSlime2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: 4e92b999fd937451c9888296e6800eb1, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterDefault2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: ecf925cd91296498f8a08716f828f198, type: 3}
     - target: {fileID: -5183824499155454150, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: NextNode
       value: 
       objectReference: {fileID: 2028551763}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3161,13 +3169,21 @@ PrefabInstance:
       propertyPath: MonsterGoblin
       value: 
       objectReference: {fileID: 7833502547882765040, guid: 27f6ca34a7912472f86cfac8e08d8f3e, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterSlime2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: 4e92b999fd937451c9888296e6800eb1, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterDefault2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: ecf925cd91296498f8a08716f828f198, type: 3}
     - target: {fileID: -5183824499155454150, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: NextNode
       value: 
       objectReference: {fileID: 1980311900}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10202,13 +10218,21 @@ PrefabInstance:
       propertyPath: MonsterGoblin
       value: 
       objectReference: {fileID: 7833502547882765040, guid: 27f6ca34a7912472f86cfac8e08d8f3e, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterSlime2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: 4e92b999fd937451c9888296e6800eb1, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterDefault2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: ecf925cd91296498f8a08716f828f198, type: 3}
     - target: {fileID: -5183824499155454150, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: NextNode
       value: 
       objectReference: {fileID: 1408858084}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10279,13 +10303,21 @@ PrefabInstance:
       propertyPath: MonsterGoblin
       value: 
       objectReference: {fileID: 7833502547882765040, guid: 27f6ca34a7912472f86cfac8e08d8f3e, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterSlime2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: 4e92b999fd937451c9888296e6800eb1, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterDefault2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: ecf925cd91296498f8a08716f828f198, type: 3}
     - target: {fileID: -5183824499155454150, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: NextNode
       value: 
       objectReference: {fileID: 398174858}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10352,13 +10384,21 @@ PrefabInstance:
       propertyPath: MonsterGoblin
       value: 
       objectReference: {fileID: 7833502547882765040, guid: 27f6ca34a7912472f86cfac8e08d8f3e, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterSlime2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: 4e92b999fd937451c9888296e6800eb1, type: 3}
+    - target: {fileID: -7074496975193589421, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
+      propertyPath: MonsterDefault2
+      value: 
+      objectReference: {fileID: 7833502547882765040, guid: ecf925cd91296498f8a08716f828f198, type: 3}
     - target: {fileID: -5183824499155454150, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: NextNode
       value: 
       objectReference: {fileID: 2019271127}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 1134744851409972031, guid: fd494dbce33f44fa187c9671170cdee5, type: 3}
       propertyPath: m_LocalPosition.y
