@@ -87,7 +87,7 @@ public class SpawnpointScript : MonoBehaviour
                 }
                 else if (Base.ElapsedTime < 580)
                 {
-                    SpawnRate = 8.0f;
+                    SpawnRate = 6.0f;
                     SpawnerStage8();
                 }
                 else
@@ -152,7 +152,7 @@ public class SpawnpointScript : MonoBehaviour
         {Instantiate(MonsterFast, transform.position, Quaternion.identity);}
         
         // Randomize and reset the timer
-        SpawnTime = Random.Range(1.0f, SpawnRate);
+        SpawnTime = Random.Range(1.75f, SpawnRate);
     }
     
     public void SpawnerStage3()
@@ -177,7 +177,7 @@ public class SpawnpointScript : MonoBehaviour
         {Instantiate(MonsterGoblin, transform.position, Quaternion.identity);}
         
         // Randomize and reset the timer
-        SpawnTime = Random.Range(0.5f, SpawnRate);
+        SpawnTime = Random.Range(1.5f, SpawnRate);
     }
     
     public void SpawnerStage4()
@@ -202,7 +202,7 @@ public class SpawnpointScript : MonoBehaviour
         {Instantiate(MonsterGoblin, transform.position, Quaternion.identity);}
         
         // Randomize and reset the timer
-        SpawnTime = Random.Range(0.5f, SpawnRate);
+        SpawnTime = Random.Range(1.25f, SpawnRate);
     }
     
     public void SpawnerStage5()
@@ -227,7 +227,7 @@ public class SpawnpointScript : MonoBehaviour
         {Instantiate(MonsterGoblin, transform.position, Quaternion.identity);}
         
         // Randomize and reset the timer
-        SpawnTime = Random.Range(0.5f, SpawnRate);
+        SpawnTime = Random.Range(1.0f, SpawnRate);
     }
     
     public void SpawnerStage6()
@@ -293,7 +293,7 @@ public class SpawnpointScript : MonoBehaviour
         {Instantiate(MonsterGhost, transform.position, Quaternion.identity);}
         
         // Randomize and reset the timer
-        SpawnTime = Random.Range(0.5f, SpawnRate);
+        SpawnTime = Random.Range(0.25f, SpawnRate);
     }
     
     public void SpawnerStage8()
@@ -302,15 +302,15 @@ public class SpawnpointScript : MonoBehaviour
         SpawnTypeRandom = Random.Range(1, 21);
         
         // Spawn a Brute
-        if (SpawnTypeRandom >= 1 && SpawnTypeRandom <= 4)
+        if (SpawnTypeRandom >= 1 && SpawnTypeRandom <= 3)
         {Instantiate(MonsterBrute, transform.position, Quaternion.identity);}
         
         // Spawn a Baby
-        if (SpawnTypeRandom >= 5 && SpawnTypeRandom <= 9)
+        if (SpawnTypeRandom >= 4 && SpawnTypeRandom <= 8)
         {Instantiate(MonsterBaby, transform.position, Quaternion.identity);}
                 
         // Spawn a Dark Skeleton
-        if (SpawnTypeRandom >= 10 && SpawnTypeRandom <= 17)
+        if (SpawnTypeRandom >= 9 && SpawnTypeRandom <= 17)
         {Instantiate(MonsterFast2, transform.position, Quaternion.identity);}
         
         // Spawn a Goblin
@@ -326,13 +326,13 @@ public class SpawnpointScript : MonoBehaviour
         {Instantiate(MonsterGhost, transform.position, Quaternion.identity);}
         
         // Randomize and reset the timer
-        SpawnTime = Random.Range(0.5f, SpawnRate);
+        SpawnTime = Random.Range(0.25f, SpawnRate);
     }
     
     public void MonsterWave1()
     {
         WaveCountdown = 0.0f;
-        WaveRate = 0.75f;
+        WaveRate = 8.0f;
         WaveCount += 5;
         MonsterWave = 1;
     }
@@ -340,16 +340,16 @@ public class SpawnpointScript : MonoBehaviour
     public void MonsterWave2()
     {
         WaveCountdown = 0.0f;
-        WaveRate = 0.35f;
-        WaveCount += 3;
+        WaveRate = 4.0f;
+        WaveCount += 5;
         MonsterWave = 2;
     }
     
     public void MonsterWave3()
     {
         WaveCountdown = 0.0f;
-        WaveRate = 0.35f;
-        WaveCount += 3;
+        WaveRate = 2.0f;
+        WaveCount += 5;
         MonsterWave = 3;
     }
     

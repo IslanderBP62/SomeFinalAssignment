@@ -14,6 +14,9 @@ TagManager:
   - EnemySpawnpoint
   - Defense
   - Cursor
+  - PlayerProjectile
+  - Projectile
+  - Wall
   layers:
   - Default
   - TransparentFX

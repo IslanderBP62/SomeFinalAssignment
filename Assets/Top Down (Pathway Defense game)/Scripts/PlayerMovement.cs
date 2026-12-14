@@ -23,10 +23,12 @@ public class PlayerMovement : MonoBehaviour
     public Transform PlayerTransform;
     public Transform CursorTransform;
     public ProjectileController BulletPrefab;
+    public ProjectileController ShotgunBulletPrefab;
     public SlowBombController SlowBombPrefab;
         
     // Text meshes
     public TextMeshPro AmmoCounter;
+    public TextMeshPro ShotgunAmmoCounter;
     public TextMeshPro BaseHealth;
     public TextMeshPro ElapsedTimeText;
     public TextMeshPro ReloadIndicator;
@@ -34,9 +36,11 @@ public class PlayerMovement : MonoBehaviour
     
     public TextMeshPro KeyWarnText;
     public TextMeshPro KeyShootText;
+    public TextMeshPro KeyShoot2Text;
     public TextMeshPro KeyMoveText;
     public TextMeshPro SlowBombText;
     public TextMeshPro UpgradeGunText;
+    public TextMeshPro ReloadShotgunText;
     
     public TextMeshPro FinalElapsedTimeText;
     public TextMeshPro FinalMoneyText;
@@ -46,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
     public int PlayerTowerPosition;
     public int Money;
     public bool GameActive;
+    public bool GunEnabled = true;
     public bool TutorialTextVisible = true;
     public bool IsGunFullAuto = false;
     public float GunAccuracy;
@@ -59,8 +64,13 @@ public class PlayerMovement : MonoBehaviour
     public float GunReloadTimer;
     public float GunAccuracyIncreaseValue;
     public float GunAccuracyIncreaseTimer;
+    public float ShotgunAccuracy;
+    public float ShotgunCooldownTimer = 0;
+    public int ShotgunAmmo = 0;
     public bool SlowBombCooldown = false;
     public float SlowBombCooldownTimer;
+    public bool IsDamaged = false;
+    public float DamagedTimer = 0.0f;
     
     // Monster counter
     public List<MonsterController> ListOfMonsters;
@@ -76,14 +86,17 @@ public class PlayerMovement : MonoBehaviour
     // Sound effects
     public AudioSource AS;
     public AudioClip SceneLoadSFX;
+    public AudioClip MoveTowerSFX;
     public AudioClip PistolShotSFX;
     public AudioClip RifleShotSFX;
     public AudioClip LMGShotSFX;
+    public AudioClip ShotgunShotSFX;
     public AudioClip GunEmptySFX;
     public AudioClip PistolReloadSFX;
     public AudioClip PistolReadySFX;
     public AudioClip RifleReloadSFX;
     public AudioClip RifleReadySFX;
+    public AudioClip ShotgunReloadSFX;
     
     // Player sprites
     public Sprite PlayerPistol;
@@ -131,28 +144,28 @@ public class PlayerMovement : MonoBehaviour
         // Update monster counter
         MonsterCounter = ListOfMonsters.Count;
         
-        // If boss is alive show health
+        // If boss is alive...
         Boss = FindFirstObjectByType<BossScript>();
-        
         if (Boss != null)
-        {
+        { // Show it's health
             int BossHealthValue = Boss.MovementScript.Health;
-            
             BossHealth.text = "BOSS HP " + BossHealthValue + "/200";
         }
         else
-        {
+        { // If it is dead or hasn't spawn yet, text should be empty
             BossHealth.text = "";
         }
         
         // Moving in-between towers
         Vector3 teleportPosition = new Vector3(0.0f, 0.0f, 0.0f);
-        if (Keyboard.current.wKey.wasPressedThisFrame && PlayerTowerPosition < 4)
+        if (Keyboard.current.wKey.wasPressedThisFrame && PlayerTowerPosition < 4 && GameActive == true)
         {
+            AS.PlayOneShot(MoveTowerSFX);
             PlayerTowerPosition = PlayerTowerPosition + 1;
         }
-        else if (Keyboard.current.sKey.wasPressedThisFrame && PlayerTowerPosition > 1)
+        else if (Keyboard.current.sKey.wasPressedThisFrame && PlayerTowerPosition > 1 && GameActive == true)
         {
+            AS.PlayOneShot(MoveTowerSFX);
             PlayerTowerPosition = PlayerTowerPosition - 1;
         }
         
@@ -198,21 +211,25 @@ public class PlayerMovement : MonoBehaviour
         // Cooldown between firing bullets
         if (GunCooldownTimer >= 0)
         {
-             GunCooldownTimer -= Time.deltaTime;
+            GunCooldownTimer -= Time.deltaTime;
+        }
+        if (ShotgunCooldownTimer >= 0)
+        {
+            ShotgunCooldownTimer -= Time.deltaTime;
         }
         
         // Gun shooting
-        if (IsGunFullAuto == false && GameActive == true)
+        if (IsGunFullAuto == false && GameActive == true && GunEnabled == true)
         {
-            if (Mouse.current.leftButton.wasPressedThisFrame && GunCooldownTimer <= 0 && GunAmmoLeft >= 1 && IsGunReloading == false)
+            if (Mouse.current.leftButton.wasPressedThisFrame && GunCooldownTimer <= 0 && ShotgunCooldownTimer <= 0 && GunAmmoLeft >= 1 && IsGunReloading == false)
             {
                 ShootBullet();
                 AS.PlayOneShot(PistolShotSFX);
             }
         }
-        if (IsGunFullAuto == true && GameActive == true)
+        if (IsGunFullAuto == true && GameActive == true && GunEnabled == true)
         {
-            if (Mouse.current.leftButton.isPressed && GunCooldownTimer <= 0 && GunAmmoLeft >= 1 && IsGunReloading == false)
+            if (Mouse.current.leftButton.isPressed && GunCooldownTimer <= 0 && ShotgunCooldownTimer <= 0 && GunAmmoLeft >= 1 && IsGunReloading == false)
             {
                 ShootBullet();
                 if (GunAmmoMax >= 50)
@@ -226,12 +243,26 @@ public class PlayerMovement : MonoBehaviour
             }
         }
         
+        // Shotgun
+        if (ShotgunCooldownTimer <= 0 && GunCooldownTimer <= 0 && ShotgunAmmo >= 1 && GameActive == true && GunEnabled == true)
+        {
+            if (Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                ShootShotgun();
+                AS.PlayOneShot(ShotgunShotSFX);
+            }
+        }
+        
         // Out of ammo
-        if (GunAmmoLeft <= 0 && IsGunReloading == false && GameActive == true)
+        if (GunAmmoLeft <= 0 && IsGunReloading == false && GameActive == true && GunEnabled == true)
         {
             ReloadIndicator.text = "[R] RELOAD GUN";
         }
-        if (Mouse.current.leftButton.wasPressedThisFrame && GunCooldownTimer <= 0 && GunAmmoLeft < 1 && IsGunReloading == false)
+        if (Mouse.current.leftButton.wasPressedThisFrame && GunCooldownTimer <= 0 && GunAmmoLeft < 1 && IsGunReloading == false && GunEnabled == true)
+        {
+            AS.PlayOneShot(GunEmptySFX);
+        }
+        if (Mouse.current.rightButton.wasPressedThisFrame && ShotgunCooldownTimer <= 0 && ShotgunAmmo < 1 && GunEnabled == true)
         {
             AS.PlayOneShot(GunEmptySFX);
         }
@@ -252,7 +283,7 @@ public class PlayerMovement : MonoBehaviour
         
         
         // Gun reloading
-        if (IsGunReloading == false && Keyboard.current.rKey.wasPressedThisFrame && GameActive == true)
+        if (IsGunReloading == false && Keyboard.current.rKey.wasPressedThisFrame && GameActive == true && GunEnabled == true)
         {
             IsGunReloading = true;
             GunReadySFXPlayed = false;
@@ -260,11 +291,11 @@ public class PlayerMovement : MonoBehaviour
             ReloadIndicator.text = "RELOADING...";
             if (IsGunFullAuto == false)
             {
-                AS.PlayOneShot(PistolReloadSFX); // Pistol reload noise
+                AS.PlayOneShot(PistolReloadSFX);
             }
             else
             {
-                AS.PlayOneShot(RifleReloadSFX); // Rifle & Machine reload noise
+                AS.PlayOneShot(RifleReloadSFX);
             }
         }
         if (IsGunReloading == true)
@@ -299,7 +330,7 @@ public class PlayerMovement : MonoBehaviour
         }
         
         // press C to throw a slowness bomb
-        if (Keyboard.current.cKey.wasPressedThisFrame && Money >= 10 && SlowBombCooldown == false && GameActive == true)
+        if (Keyboard.current.cKey.wasPressedThisFrame && Money >= 10 && SlowBombCooldown == false && GameActive == true && GunEnabled == true)
         {
             Money -= 10;
             SlowBombCooldownTimer = 10.0f;
@@ -320,7 +351,7 @@ public class PlayerMovement : MonoBehaviour
         
         // press Q to upgrade gun
         // Tier 1 Pistol to Tier 2 Rifle
-        if (IsGunFullAuto == false && Keyboard.current.qKey.wasPressedThisFrame && Money >= 100 && GameActive == true)
+        if (IsGunFullAuto == false && Keyboard.current.qKey.wasPressedThisFrame && Money >= 100 && GameActive == true && GunEnabled == true)
         {
             Money -= 100;
             SR.sprite = PlayerRifle;
@@ -334,7 +365,7 @@ public class PlayerMovement : MonoBehaviour
             GunReloadTimer = 0.8f;
         }
         // Tier 2 Rifle to Tier 3 Machine
-        if (IsGunFullAuto == true && GunAmmoMax <= 50 && Keyboard.current.qKey.wasPressedThisFrame && Money >= 250 && GameActive == true)
+        if (IsGunFullAuto == true && GunAmmoMax <= 50 && Keyboard.current.qKey.wasPressedThisFrame && Money >= 250 && GameActive == true && GunEnabled == true)
         {
             Money -= 250;
             SR.sprite = PlayerMachine;
@@ -346,6 +377,16 @@ public class PlayerMovement : MonoBehaviour
             IsGunReloading = true;
             GunReadySFXPlayed = false;
             GunReloadTimer = 0.8f;
+        }
+        
+        // press B to reload shotgun
+        if (ShotgunAmmo < 8 && GunCooldownTimer <= 0 && ShotgunCooldownTimer <= 0 && Keyboard.current.bKey.wasPressedThisFrame && Money >= 10 && GameActive == true && GunEnabled == true)
+        {
+            Money -= 10;
+            ShotgunAmmo += 1;
+            ShotgunCooldownTimer = 0.45f;
+            AS.PlayOneShot(ShotgunReloadSFX);
+            UpdateShotgunAmmo();
         }
         
         // If base health is fully depleted, lose the game
@@ -360,6 +401,24 @@ public class PlayerMovement : MonoBehaviour
             SceneManager.LoadScene("TopDownGameWin");
         }
         
+        // If I am damaged
+        if (IsDamaged == false && DamagedTimer > 0)
+        {
+            IsDamaged = true;
+            SR.color = Color.red;
+            GunEnabled = false;
+        }
+        if (DamagedTimer > 0)
+        {
+            DamagedTimer -= Time.deltaTime;
+        }
+        if (IsDamaged == true && DamagedTimer <= 0)
+        {
+            IsDamaged = false;
+            SR.color = Color.white;
+            GunEnabled = true;
+            DamagedTimer = 0.0f;
+        }
     }
     
     public void ShootBullet()
@@ -427,16 +486,57 @@ public class PlayerMovement : MonoBehaviour
         GunAmmoLeft = GunAmmoLeft - 1;
     }
     
+    public void ShootShotgun()
+    {   
+        for (int n = 0; n < 10; n++)
+        {
+            // Where the mouse cursor?
+            Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            // Bit of math calculations that are part of the sample code.
+            float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
+            
+            // Don't divide accuracy by zero!!!
+            if (ShotgunAccuracy == 0)
+            {
+                ShotgunAccuracy = 0.01f;
+            }
+            
+            // Calculate accuracy
+            float accval;
+            float accrange;
+            accrange = 1 / ShotgunAccuracy;
+            accrange = accrange * 5;
+            accval = Random.Range(-accrange, accrange);
+            angle = angle + accval;
+            
+            // Spawn the bullet
+            Instantiate(ShotgunBulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
+        }
+        
+        // Reset bullet cooldown
+        ShotgunCooldownTimer = 1.25f;
+        ShotgunAmmo = ShotgunAmmo - 1;
+        UpdateShotgunAmmo();
+    }
+    
     public void LookAround() // Make player rotation follow mouse cursor
     {
         Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
         BodyTransform.rotation = Quaternion.Euler(0, 0, angle);
+        
+        // pos.z = 0.0f;
+        // CursorTransform.position = pos;
     }
     
     public void UpdateAmmo() // Update the ammo text
     {
         AmmoCounter.text = "AMMO " + GunAmmoLeft + "/" + GunAmmoMax;
+    }
+    
+    public void UpdateShotgunAmmo() // Update the shotgun ammo text
+    {
+        ShotgunAmmoCounter.text = "SHOTGUN AMMO " + ShotgunAmmo + "/8";
     }
     
     public void UpdateBaseHealth() // Update the base health text
@@ -484,6 +584,7 @@ public class PlayerMovement : MonoBehaviour
             TutorialTextVisible = false;
             KeyWarnText.text = "";
             KeyShootText.text = "";
+            KeyShoot2Text.text = "";
             KeyMoveText.text = "";
         }
     }
@@ -522,12 +623,12 @@ public class PlayerMovement : MonoBehaviour
         if (IsGunFullAuto == true && GunAmmoMax <= 50 && Money < 250)
         {
             UpgradeGunText.color = GrayText;
-            UpgradeGunText.text = "[Q] Upgrade Gun (COSt $250)";
+            UpgradeGunText.text = "[Q] Upgrade Gun (COST $250)";
         }
         if (IsGunFullAuto == true && GunAmmoMax <= 50 && Money >= 250)
         {
             UpgradeGunText.color = GreenText;
-            UpgradeGunText.text = "[Q] Upgrade Gun (COSt $250)";
+            UpgradeGunText.text = "[Q] Upgrade Gun (COST $250)";
         }
         
         if (IsGunFullAuto == true && GunAmmoMax > 50)
@@ -535,11 +636,29 @@ public class PlayerMovement : MonoBehaviour
             UpgradeGunText.color = BlueText;
             UpgradeGunText.text = "Gun Fully Upgraded";
         }
+        
+        if (ShotgunAmmo >= 8)
+        {
+            ReloadShotgunText.color = GrayText;
+        }
+        if (ShotgunAmmo < 8 && Money < 10)
+        {
+            ReloadShotgunText.color = RedText;
+        }
+        if (ShotgunAmmo < 8 && Money >= 10)
+        {
+            ReloadShotgunText.color = GreenText;
+        }
     }
     
     public void BeginGame()
     {
         SceneManager.LoadScene("TopDownShooter");
+    }
+    
+    public void Damaged()
+    {
+        DamagedTimer = 1.0f;
     }
     
     public void FinalStats()

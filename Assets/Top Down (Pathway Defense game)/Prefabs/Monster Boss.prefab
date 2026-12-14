@@ -168,11 +168,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   SpawnMinions: 1
+  GunEnabled: 1
   BossMusicPlayed: 0
   Countdown: 0
   SpawnTime: 0
   SpawnRate: 10
+  GunAccuracy: 0.75
+  GunCooldownValue: 0
+  GunCooldownTimer: 0
+  GunCooldownMax: 12
   MovementScript: {fileID: 6717846651393054802}
+  BossBulletPrefab: {fileID: 1917541409119546327, guid: 54980f7b833b44479af0eb65dc8d0944, type: 3}
   Minion: {fileID: 7833502547882765040, guid: e80be3e8d191447538187e8dcf11c9f7, type: 3}
   Player: {fileID: 0}
   Base: {fileID: 0}

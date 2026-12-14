@@ -110,6 +110,12 @@ public class BaseScript : MonoBehaviour
     {
         Endgame = true;
         CenterSpawnpoint.SpawnBoss();
+        
+        Left1Spawnpoint.MonsterWave3();
+        Left2Spawnpoint.MonsterWave3();
+        CenterSpawnpoint.MonsterWave3();
+        Right1Spawnpoint.MonsterWave3();
+        Right2Spawnpoint.MonsterWave3();
     }
     
     public void AlertTheHorde1()
