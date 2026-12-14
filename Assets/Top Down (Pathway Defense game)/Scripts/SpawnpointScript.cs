@@ -69,27 +69,27 @@ public class SpawnpointScript : MonoBehaviour
                 }
                 else if (Base.ElapsedTime < 300)
                 {
-                    SpawnRate = 15.0f;
+                    SpawnRate = 18.0f;
                     SpawnerStage4();
                 }
                 else if (Base.ElapsedTime < 390)
                 {
-                    SpawnRate = 12.5f;
+                    SpawnRate = 16.0f;
                     SpawnerStage5();
                 }
                 else if (Base.ElapsedTime < 480)
                 {
-                    SpawnRate = 10.0f;
+                    SpawnRate = 14.0f;
                     SpawnerStage6();
                 }
                 else if (Base.ElapsedTime < 530)
                 {
-                    SpawnRate = 8.0f;
+                    SpawnRate = 12.0f;
                     SpawnerStage7();
                 }
                 else if (Base.ElapsedTime < 580)
                 {
-                    SpawnRate = 6.0f;
+                    SpawnRate = 10.0f;
                     SpawnerStage8();
                 }
                 else
@@ -373,16 +373,16 @@ public class SpawnpointScript : MonoBehaviour
     
     public void MonsterWave2()
     {
-        WaveCountdown = 0.0f;
-        WaveRate = 4.0f;
+        WaveCountdown = 0.5f;
+        WaveRate = 6.5f;
         WaveCount += 5;
         MonsterWave = 2;
     }
     
     public void MonsterWave3()
     {
-        WaveCountdown = 0.0f;
-        WaveRate = 2.0f;
+        WaveCountdown = 1.0f;
+        WaveRate = 5.0f;
         WaveCount += 5;
         MonsterWave = 3;
     }
