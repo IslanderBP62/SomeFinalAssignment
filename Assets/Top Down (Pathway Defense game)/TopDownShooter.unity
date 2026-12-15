@@ -7465,15 +7465,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5671579802054969618, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_text
-      value: '[B] Reload Shotgun (COST $10)'
+      value: '[B] Reload Shotgun +1/8 (COST $15)'
       objectReference: {fileID: 0}
     - target: {fileID: 5671579802054969618, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_fontSize
-      value: 4
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5671579802054969618, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5671579802054969618, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_fontSizeBase
-      value: 4
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 5817356356049642014, guid: c5d3f2865feff8d40a2b15b440e85123, type: 3}
       propertyPath: m_Name

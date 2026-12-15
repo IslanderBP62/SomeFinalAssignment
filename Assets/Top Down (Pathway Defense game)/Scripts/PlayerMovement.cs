@@ -380,11 +380,11 @@ public class PlayerMovement : MonoBehaviour
         }
         
         // press B to reload shotgun
-        if (ShotgunAmmo < 8 && GunCooldownTimer <= 0 && ShotgunCooldownTimer <= 0 && Keyboard.current.bKey.wasPressedThisFrame && Money >= 10 && GameActive == true && GunEnabled == true)
+        if (ShotgunAmmo < 8 && GunCooldownTimer <= 0 && ShotgunCooldownTimer <= 0 && Keyboard.current.bKey.wasPressedThisFrame && Money >= 15 && GameActive == true && GunEnabled == true)
         {
-            Money -= 10;
+            Money -= 15;
             ShotgunAmmo += 1;
-            ShotgunCooldownTimer = 0.45f;
+            ShotgunCooldownTimer = 0.35f;
             AS.PlayOneShot(ShotgunReloadSFX);
             UpdateShotgunAmmo();
         }
@@ -641,11 +641,11 @@ public class PlayerMovement : MonoBehaviour
         {
             ReloadShotgunText.color = GrayText;
         }
-        if (ShotgunAmmo < 8 && Money < 10)
+        if (ShotgunAmmo < 8 && Money < 15)
         {
             ReloadShotgunText.color = RedText;
         }
-        if (ShotgunAmmo < 8 && Money >= 10)
+        if (ShotgunAmmo < 8 && Money >= 15)
         {
             ReloadShotgunText.color = GreenText;
         }

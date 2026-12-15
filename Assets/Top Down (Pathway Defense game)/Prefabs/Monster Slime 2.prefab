@@ -101,6 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4217138560854723141}
   - component: {fileID: 6717846651393054802}
+  - component: {fileID: -3563926641420011341}
   - component: {fileID: 5157588748699979313}
   - component: {fileID: 5386565553215034753}
   - component: {fileID: 2011605705550790040}
@@ -154,6 +155,20 @@ MonoBehaviour:
   MoneyDrop: 3
   DeathSound: {fileID: 4981539176663910874, guid: 433a91864c7aa44e8af7312bc7f80915, type: 3}
   Player: {fileID: 0}
+--- !u!114 &-3563926641420011341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7833502547882765040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac70af8f49c26447b900e8b03c64423b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterFastScript
+  MovementScript: {fileID: 6717846651393054802}
+  MonsterType: Cavern Slime
 --- !u!50 &5157588748699979313
 Rigidbody2D:
   serializedVersion: 5
